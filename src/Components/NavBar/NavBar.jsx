@@ -1,10 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router';
 import Logo from '../share/Logo';
+import useAuth from '../../hooks/useAuth';
 
 
 const NavBar = () => {
-     const user = false; 
+     const { user , loading  } = useAuth(); 
+     console.log(user);
 
     const listItems = <>
         <li>
@@ -26,19 +28,19 @@ const NavBar = () => {
             </Link>
         </li>
     </>
-
     const navBarEnd = <>
-        {user || <>
-            <Link className='btn btn-sm btn-primary hover:btn-secondary mr-1 md:mr-2 lg:mr-3' to={'/login'}>Login</Link>
-            <Link className='btn btn-sm btn-primary hover:btn-secondary mr-1 md:mr-2 lg:mr-3' to={'/register'}>Register</Link>
-        </>}
-        {user && <>
+        {user ? <>
+            
+            <div>
+                <p className='text-sm md:textarea-md lg:text-lg font-semibold md:font-bold mr-2 md:mr-3 lg:mr-4'>Welcome, {user?.displayName && user?.displayName}</p>
+            </div>
+            
             <div className="dropdown dropdown-end">
                 <div tabIndex={0} role="button" className="btn btn-ghost btn-circle avatar">
                     <div className="w-10 rounded-full">
                         <img
                             alt="Tailwind CSS Navbar component"
-                            src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp" />
+                            src={`${user?.photoURL ? user?.photoURL : "https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"}`} />
                     </div>
                 </div>
                 <ul
@@ -54,7 +56,22 @@ const NavBar = () => {
                     <li><a>Logout</a></li>
                 </ul>
             </div>
-        </>}
+        </> 
+        :
+            <>
+            {
+                loading ? <> 
+                        <span className='loading loading-ring'></span>
+                 </> 
+                    : 
+                        <>
+                            <Link className='btn btn-sm btn-primary hover:btn-secondary mr-1 md:mr-2 lg:mr-3' to={'/login'}>Login</Link>
+                            <Link className='btn btn-sm btn-primary hover:btn-secondary mr-1 md:mr-2 lg:mr-3' to={'/register'}>Register</Link>
+                        </>
+            }
+             </>
+         }
+
     </>
 
     return (
