@@ -46,6 +46,10 @@ const Login = ()=>  {
                 photoURL: user.photoURL || null,
                 role: 'member',
             });
+            const jwtReuslt =  await axios.post('/jwt', {email: user.email})
+            console.log(jwtReuslt);
+            const token = jwtReuslt?.data?.token; 
+            localStorage.setItem("authToken", token)
             return result; 
         } catch (e) {
             console.warn('User save API failed. Not critical for login.', e);
@@ -59,7 +63,7 @@ const Login = ()=>  {
             const user = userCredentials.user;
             const result = await saveUserToDB(user);
 
-            if(result.status === 200) {
+            if(result?.status === 200) {
                 toast.success('Login successful!');
                 await Swal.fire({
                     icon: 'success',
@@ -85,7 +89,7 @@ const Login = ()=>  {
 
             const result =  await saveUserToDB(user);
 
-            if(result.status === 200) {
+            if(result?.status === 200) {
                 toast.success('Google sign-in successful!');
                 navigate(from, { replace: true });
             }

@@ -65,6 +65,10 @@ const Register= ()=>  {
            }
             const result = await axios.post('/register', dataToRegister)
             // console.log({result});
+            const jwtReuslt = await axios.post('/jwt', { email: email })
+            console.log(jwtReuslt);
+            const token = jwtReuslt?.data?.token;
+            localStorage.setItem("authToken", token)
 
            if(result.data.success) {
                // success message
@@ -106,6 +110,10 @@ const Register= ()=>  {
 
             const result = await axios.put('/register', dataToRegister); 
             console.log({result});
+            const jwtReuslt = await axios.post('/jwt', { email: user.email })
+            console.log(jwtReuslt);
+            const token = jwtReuslt?.data?.token;
+            localStorage.setItem("authToken", token)
             
             toast.success('Google sign-in successful!');
             navigate(from, { replace: true });
