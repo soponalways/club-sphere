@@ -1,8 +1,26 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Outlet } from 'react-router';
 import AdminListItem from '../../pages/Dashboard/Components/AdminListItem';
+import { getUserRole } from '../../api/getUserRole';
+import MemberListItem from '../../pages/Dashboard/Components/MemberListItem';
+import ClubManagerListItem from '../../pages/Dashboard/Components/ClubManagerListItem';
 
 const DashboardLayout = () => {
+    const [role, setRole] = useState('member'); 
+    const [loading, setLoading] = useState(true)
+        useEffect(() => {
+                const fetchedRole = async () => {
+                    const result = await getUserRole(); 
+                    setRole(result)
+                    setLoading(false)
+                };  
+                fetchedRole(); 
+             }, [setRole])
+    if(loading) {
+        return <div className='w-full h-screen flex justify-center items-center'>
+            <span className='loading loading-ring loading-xl'></span>
+        </div>
+    }
     return (
         <div>
             <div className="drawer lg:drawer-open">
@@ -26,7 +44,10 @@ const DashboardLayout = () => {
                         {/* Sidebar content here */}
                         <ul className="menu w-full grow">
                             {/* List item */}
-                           <AdminListItem />
+                            {/* {role === "admin" && <AdminListItem />}
+                            {role === "clubManager" && <ClubManagerListItem />}
+                            {role === "member" && <MemberListItem />} */}
+                            <AdminListItem />
                         </ul>
                     </div>
                 </div>

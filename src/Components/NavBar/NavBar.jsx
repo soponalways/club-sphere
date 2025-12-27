@@ -1,12 +1,25 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import Logo from '../share/Logo';
 import useAuth from '../../hooks/useAuth';
+import { getUserRole } from '../../api/getUserRole';
 
 
 const NavBar = () => {
-     const { user , loading  } = useAuth(); 
+     const { user , loading , logOut } = useAuth(); 
      console.log(user);
+     const [role, setRole] = useState(""); 
+     const handleLogout = () => {
+        localStorage.removeItem("authToken"); 
+        logOut(); 
+     }; 
+     useEffect(() => {
+        const fetchedRole = async () => {
+            const result = await getUserRole(); 
+            setRole(result)
+        };  
+        fetchedRole(); 
+     }, [setRole])
 
     const listItems = <>
         <li>
@@ -47,13 +60,13 @@ const NavBar = () => {
                     tabIndex="-1"
                     className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
                     <li>
-                        <a className="justify-between">
+                        <Link to={`/dashboard/${role}/profile`} className="justify-between">
                             Profile
                             <span className="badge">New</span>
-                        </a>
+                        </Link>
                     </li>
-                    <li><a>Dashboard</a></li>
-                    <li><a>Logout</a></li>
+                    <li><Link to={`/dashboard/${role}`}>Dashboard</Link></li>
+                    <li><button onClick={handleLogout}>Logout</button></li>
                 </ul>
             </div>
         </> 
