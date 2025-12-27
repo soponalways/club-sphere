@@ -7,19 +7,13 @@ const axiosSecure = axios.create({
     withCredentials: true, // This is important for sending cookies
 });
 
-const clearCookies = async () => {
-    // Clear cookies logic here
-    await axiosSecure.post('/logout', {}, { withCredentials: true });
-}
-
 const useAxiosSecure = () => {
     const { logOut } = useAuth(); 
     const navigate = useNavigate();
-
     axiosSecure.interceptors.request.use(config => {
         const token = localStorage.getItem("authToken"); 
-        console.log({tokenONAxiosSecure: token});
-        config.headers.Authorization = token; 
+        // console.log({tokenONAxiosSecure: token});
+        config.headers.Authorization = `Bearer ${token}`; 
         return config;
     }, error => {
         return Promise.reject(error);
@@ -36,7 +30,7 @@ const useAxiosSecure = () => {
             logOut()
                 .then(async () => {
                     navigate('/login')
-                    await clearCookies();
+                    localStorage.removeItem("authToken")
                     console.log('User logged out due to unauthorized access');
                 })
                 .catch(() => { })

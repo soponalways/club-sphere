@@ -3,9 +3,11 @@ import useAxiosSecure from '../../hooks/useAxiosSecure';
 
 const Home = () => {
     const axios = useAxiosSecure(); 
-    const handleClick = () => {
-         const result = axios.get('/rokeya'); 
-         console.log(result);
+    const handleClick =async () => {
+         const result =await axios.get('/rokeya'); 
+        const role = await axios.get('/role'); 
+
+         console.log({role, result});
     }
     return (
         <div>
