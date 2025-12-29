@@ -8,14 +8,15 @@ import { Link } from 'react-router';
 
 
 const ClubManagerListItem = () => {
-    const [role, setRole] = useState('member')
+    const [srole, setRole] = useState('member'); 
+    const role = srole === "clubManager" ? "manager" : srole ; 
     useEffect(() => {
             const fetchedRole = async () => {
                 const result = await getUserRole(); 
                 setRole(result)
             };  
             fetchedRole(); 
-         }, [setRole])
+         }, [setRole]); 
     return (
         <>
             <li>

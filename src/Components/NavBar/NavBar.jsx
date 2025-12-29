@@ -65,7 +65,7 @@ const NavBar = () => {
                             <span className="badge">New</span>
                         </Link>
                     </li>
-                    <li><Link to={`/dashboard/${role}`}>Dashboard</Link></li>
+                    <li><Link to={`/dashboard/${role === "clubManager" ? "manager" : role}`}>Dashboard</Link></li>
                     <li><button onClick={handleLogout}>Logout</button></li>
                 </ul>
             </div>

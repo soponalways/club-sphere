@@ -7,6 +7,9 @@ import DashboardLayout from "../layouts/DashboardLayout/DashboardLayout";
 import AdminHome from "../pages/Dashboard/Admin/AdminHome";
 import ClubManagerHome from "../pages/Dashboard/clubManager/ClubManagerHome";
 import MemberHome from "../pages/Dashboard/Member/MemberHome";
+import ClubManagerLayout from "../layouts/clubManagerLayout/ClubManagerLayout";
+import MyClubs from "../pages/Dashboard/clubManager/MyClubs";
+import CreateClub from "../pages/Dashboard/clubManager/CreateClub";
 
 const router = createBrowserRouter([
     {
@@ -36,8 +39,22 @@ const router = createBrowserRouter([
                 Component: AdminHome, 
             }, 
             {
-                path: "clubManager", 
-                Component: ClubManagerHome
+                path: "manager", 
+                Component: ClubManagerLayout, 
+                children: [
+                    {
+                        index: true, 
+                        Component: ClubManagerHome
+                    }, 
+                    {
+                        path: 'my-clubs', 
+                        Component : MyClubs
+                    }, 
+                    {
+                        path: "create-club", 
+                        Component: CreateClub
+                    }
+                ]
             },
             {
                 path: "member",

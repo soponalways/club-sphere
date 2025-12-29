@@ -44,10 +44,9 @@ const DashboardLayout = () => {
                         {/* Sidebar content here */}
                         <ul className="menu w-full grow">
                             {/* List item */}
-                            {/* {role === "admin" && <AdminListItem />}
+                            {role === "admin" && <AdminListItem />}
                             {role === "clubManager" && <ClubManagerListItem />}
-                            {role === "member" && <MemberListItem />} */}
-                            <AdminListItem />
+                            {role === "member" && <MemberListItem />}
                         </ul>
                     </div>
                 </div>
