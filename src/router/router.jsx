@@ -10,6 +10,7 @@ import MemberHome from "../pages/Dashboard/Member/MemberHome";
 import ClubManagerLayout from "../layouts/clubManagerLayout/ClubManagerLayout";
 import MyClubs from "../pages/Dashboard/clubManager/MyClubs";
 import CreateClub from "../pages/Dashboard/clubManager/CreateClub";
+import EditClub from "../pages/Dashboard/clubManager/EditClub";
 
 const router = createBrowserRouter([
     {
@@ -53,6 +54,10 @@ const router = createBrowserRouter([
                     {
                         path: "create-club", 
                         Component: CreateClub
+                    }, 
+                    {
+                        path: "edit-club/:id", 
+                        Component: EditClub
                     }
                 ]
             },

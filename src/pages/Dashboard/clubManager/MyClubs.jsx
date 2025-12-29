@@ -1,25 +1,27 @@
 import { useQuery } from "@tanstack/react-query";
-import axios from "axios";
 import { Link } from "react-router";
 import useAuth from "../../../hooks/useAuth";
+import useAxiosSecure from "../../../hooks/useAxiosSecure";
+import Loading from "../../../Components/share/Loading";
 
 const MyClubs = () => {
     const { user } = useAuth();
+    const axios = useAxiosSecure(); 
 
-    // const { data: clubs = [], isLoading } = useQuery({
-    //     queryKey: ["myClubs", user?.email],
-    //     queryFn: async () => {
-    //         const res = await axios.get(
-    //             `/api/clubs?managerEmail=${user?.email}`
-    //         );
-    //         return res.data;
-    //     },
-    //     enabled: !!user?.email,
-    // });
-    const clubs = []; 
-    const isLoading = false; 
+    const { data: clubsResult = [], isLoading } = useQuery({
+        queryKey: ["myClubs", user?.email],
+        queryFn: async () => {
+            const res = await axios.get(
+                `/clubs-manager/clubs/${user?.email}`
+            );
+            return res.data;
+        },
+        enabled: !!user?.email,
+    });
+    const clubs = clubsResult?.data; 
+  console.log(clubs);
 
-    if (isLoading) return <div className="text-center py-10">Loading...</div>;
+    if (isLoading) return <Loading />
 
     return (
         <div className="p-4 md:p-6">
