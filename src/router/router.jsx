@@ -11,6 +11,8 @@ import ClubManagerLayout from "../layouts/clubManagerLayout/ClubManagerLayout";
 import MyClubs from "../pages/Dashboard/clubManager/MyClubs";
 import CreateClub from "../pages/Dashboard/clubManager/CreateClub";
 import EditClub from "../pages/Dashboard/clubManager/EditClub";
+import EventManagement from "../pages/Dashboard/clubManager/EventManagement";
+import CreateEvent from "../pages/Dashboard/clubManager/CreateEvent";
 
 const router = createBrowserRouter([
     {
@@ -58,6 +60,14 @@ const router = createBrowserRouter([
                     {
                         path: "edit-club/:id", 
                         Component: EditClub
+                    }, 
+                    {
+                        path: "events", 
+                        Component: EventManagement
+                    }, 
+                    {
+                        path: "create-event", 
+                        Component: CreateEvent
                     }
                 ]
             },
