@@ -16,6 +16,7 @@ import CreateEvent from "../pages/Dashboard/clubManager/CreateEvent";
 import PrivateRoute from "../routes/PrivateRoute";
 import ClubManagerRoute from "../routes/ClubManagerRoute";
 import Forbidden from "../pages/forbidden/Forbidden";
+import NotFoundPage from "../pages/forbidden/NotFoundPage";
 
 const router = createBrowserRouter([
     {
@@ -39,6 +40,10 @@ const router = createBrowserRouter([
     {
         path: '/forbidden', 
         Component: Forbidden
+    },
+    {
+        path: '/*', 
+        Component: NotFoundPage
     },
     {
         path: '/dashboard', 
