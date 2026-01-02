@@ -13,6 +13,9 @@ import CreateClub from "../pages/Dashboard/clubManager/CreateClub";
 import EditClub from "../pages/Dashboard/clubManager/EditClub";
 import EventManagement from "../pages/Dashboard/clubManager/EventManagement";
 import CreateEvent from "../pages/Dashboard/clubManager/CreateEvent";
+import PrivateRoute from "../routes/PrivateRoute";
+import ClubManagerRoute from "../routes/ClubManagerRoute";
+import Forbidden from "../pages/forbidden/Forbidden";
 
 const router = createBrowserRouter([
     {
@@ -34,8 +37,14 @@ const router = createBrowserRouter([
         ]
     }, 
     {
+        path: '/forbidden', 
+        Component: Forbidden
+    },
+    {
         path: '/dashboard', 
-        Component: DashboardLayout, 
+        element: <PrivateRoute>
+            <DashboardLayout />
+        </PrivateRoute>, 
         children : [
             {
                 path: "admin", 
@@ -43,7 +52,9 @@ const router = createBrowserRouter([
             }, 
             {
                 path: "manager", 
-                Component: ClubManagerLayout, 
+                element: <ClubManagerRoute>
+                    <ClubManagerLayout/>
+                </ClubManagerRoute>, 
                 children: [
                     {
                         index: true, 
