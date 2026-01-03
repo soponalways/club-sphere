@@ -18,6 +18,7 @@ import ClubManagerRoute from "../routes/ClubManagerRoute";
 import Forbidden from "../pages/forbidden/Forbidden";
 import NotFoundPage from "../pages/forbidden/NotFoundPage";
 import Clubs from "../pages/RootPages/Clubs/Clubs";
+import ClubDetails from "../pages/RootPages/Clubs/ClubDetails";
 
 const router = createBrowserRouter([
     {
@@ -39,6 +40,10 @@ const router = createBrowserRouter([
             {
                 path: '/clubs', 
                 Component: Clubs
+            },
+            {
+                path: '/clubs/:id',
+                Component: ClubDetails
             }
         ]
     }, 
