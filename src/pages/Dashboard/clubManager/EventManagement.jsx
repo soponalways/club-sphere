@@ -6,8 +6,8 @@ import Swal from "sweetalert2";
 
 const EventManagement = () => {
     const { user } = useAuth();
-    const axios = useAxiosSecure(); 
-    const revalidator = useRevalidator(); 
+    const axios = useAxiosSecure();
+    const revalidator = useRevalidator();
 
     const { data: events = [], isLoading } = useQuery({
         queryKey: ["myEvents", user?.email],
@@ -32,7 +32,7 @@ const EventManagement = () => {
                 // console.log(res);
                 if (res.data?.deletedCount) {
                     Swal.fire("Delete!", "", "success");
-                    revalidator.revalidate(); 
+                    revalidator.revalidate();
                 }
             } else if (result.isDenied) {
                 Swal.fire("You Cancle this Request", "", "info");
@@ -129,14 +129,14 @@ const EventManagement = () => {
 
                                     <td className="text-right">
                                         <div className="flex justify-end gap-2">
-                                            <Link to={`/dashboard/manager/events/${event._id}`}>
+                                            <Link to={`/events/${event._id}`}>
                                                 <button className="btn btn-sm btn-secondary">
                                                     View
                                                 </button>
                                             </Link>
                                             <button onClick={() => handleClick(event._id)} className="btn btn-sm btn-warning">
-                                                    Delete
-                                                </button>
+                                                Delete
+                                            </button>
                                         </div>
                                     </td>
                                 </tr>

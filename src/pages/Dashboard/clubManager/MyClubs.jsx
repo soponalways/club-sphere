@@ -6,7 +6,7 @@ import Loading from "../../../Components/share/Loading";
 
 const MyClubs = () => {
     const { user } = useAuth();
-    const axios = useAxiosSecure(); 
+    const axios = useAxiosSecure();
 
     const { data: clubsResult = [], isLoading } = useQuery({
         queryKey: ["myClubs", user?.email],
@@ -18,8 +18,8 @@ const MyClubs = () => {
         },
         enabled: !!user?.email,
     });
-    const clubs = clubsResult?.data; 
-  console.log(clubs);
+    const clubs = clubsResult?.data;
+    console.log(clubs);
 
     if (isLoading) return <Loading />
 
@@ -84,10 +84,10 @@ const MyClubs = () => {
                                     <td>
                                         <span
                                             className={`badge ${club.status === "approved"
-                                                    ? "badge-success"
-                                                    : club.status === "pending"
-                                                        ? "badge-warning"
-                                                        : "badge-error"
+                                                ? "badge-success"
+                                                : club.status === "pending"
+                                                    ? "badge-warning"
+                                                    : "badge-error"
                                                 }`}
                                         >
                                             {club.status}
@@ -96,7 +96,7 @@ const MyClubs = () => {
 
                                     <td className="text-right">
                                         <div className="flex justify-end gap-2">
-                                            <Link to={`/dashboard/manager/clubs/${club._id}`}>
+                                            <Link to={`/clubs/${club._id}`}>
                                                 <button className="btn btn-xs btn-info">View</button>
                                             </Link>
 

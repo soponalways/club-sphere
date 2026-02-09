@@ -4,15 +4,15 @@ import { useEffect, useState } from "react";
 import { getUserRole } from "../../api/getUserRole";
 
 const NotFoundPage = () => {
-      const [role, setRole] = useState("member"); 
-         useEffect(() => {
-            const fetchedRole = async () => {
-                const result = await getUserRole(); 
-                setRole(result)
-            };  
-            fetchedRole(); 
-         }, [setRole])
-    
+    const [role, setRole] = useState("member");
+    useEffect(() => {
+        const fetchedRole = async () => {
+            const result = await getUserRole();
+            setRole(result)
+        };
+        fetchedRole();
+    }, [setRole])
+
     return (
         <div className="min-h-screen flex items-center justify-center bg-base-200 px-4">
             <div className="max-w-2xl w-full bg-base-100 shadow-xl rounded-xl p-8 text-center space-y-5">
@@ -43,7 +43,7 @@ const NotFoundPage = () => {
                         Go to Home
                     </Link>
 
-                    <Link to={`/dashboard/${role}`} className="btn btn-outline">
+                    <Link to={`/dashboard/${role === 'member' ? 'member' : role === 'clubManager' ? 'manager' : 'admin'}`} className="btn btn-outline">
                         Back to Dashboard
                     </Link>
                 </div>
