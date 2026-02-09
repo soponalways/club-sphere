@@ -4,7 +4,7 @@ import useAxios from "../../../hooks/useAxios";
 
 const ClubDetails = () => {
     const { id } = useParams();
-    const axios = useAxios(); 
+    const axios = useAxios();
 
     const { data: club, isLoading } = useQuery({
         queryKey: ["clubDetails", id],
@@ -100,10 +100,10 @@ const ClubDetails = () => {
                             <span className="font-medium">Status:</span>{" "}
                             <span
                                 className={`badge ${status === "approved"
-                                        ? "badge-success"
-                                        : status === "pending"
-                                            ? "badge-warning"
-                                            : "badge-error"
+                                    ? "badge-success"
+                                    : status === "pending"
+                                        ? "badge-warning"
+                                        : "badge-error"
                                     }`}
                             >
                                 {status}
