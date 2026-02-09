@@ -19,80 +19,89 @@ import Forbidden from "../pages/forbidden/Forbidden";
 import NotFoundPage from "../pages/forbidden/NotFoundPage";
 import Clubs from "../pages/RootPages/Clubs/Clubs";
 import ClubDetails from "../pages/RootPages/Clubs/ClubDetails";
+import Events from "../pages/RootPages/Event/Events";
 
 const router = createBrowserRouter([
     {
         path: "/",
-        Component: RootLayout, 
+        Component: RootLayout,
         children: [
             {
-                index: true, 
+                index: true,
                 element: <Home />
-            }, 
+            },
             {
-                path: '/login', 
-                Component: Login, 
-            }, 
+                path: '/login',
+                Component: Login,
+            },
             {
-                path: "/register", 
+                path: "/register",
                 Component: Register
             },
             {
-                path: '/clubs', 
+                path: '/clubs',
                 Component: Clubs
+            },
+            {
+                path: '/clubs/:id',
+                Component: ClubDetails
+            },
+            {
+                path: '/events',
+                Component: Events
             },
             {
                 path: '/clubs/:id',
                 Component: ClubDetails
             }
         ]
-    }, 
+    },
     {
-        path: '/forbidden', 
+        path: '/forbidden',
         Component: Forbidden
     },
     {
-        path: '/*', 
+        path: '/*',
         Component: NotFoundPage
     },
     {
-        path: '/dashboard', 
+        path: '/dashboard',
         element: <PrivateRoute>
             <DashboardLayout />
-        </PrivateRoute>, 
-        children : [
+        </PrivateRoute>,
+        children: [
             {
-                path: "admin", 
-                Component: AdminHome, 
-            }, 
+                path: "admin",
+                Component: AdminHome,
+            },
             {
-                path: "manager", 
+                path: "manager",
                 element: <ClubManagerRoute>
-                    <ClubManagerLayout/>
-                </ClubManagerRoute>, 
+                    <ClubManagerLayout />
+                </ClubManagerRoute>,
                 children: [
                     {
-                        index: true, 
+                        index: true,
                         Component: ClubManagerHome
-                    }, 
+                    },
                     {
-                        path: 'my-clubs', 
-                        Component : MyClubs
-                    }, 
+                        path: 'my-clubs',
+                        Component: MyClubs
+                    },
                     {
-                        path: "create-club", 
+                        path: "create-club",
                         Component: CreateClub
-                    }, 
+                    },
                     {
-                        path: "edit-club/:id", 
+                        path: "edit-club/:id",
                         Component: EditClub
-                    }, 
+                    },
                     {
-                        path: "events", 
+                        path: "events",
                         Component: EventManagement
-                    }, 
+                    },
                     {
-                        path: "create-event", 
+                        path: "create-event",
                         Component: CreateEvent
                     }
                 ]
