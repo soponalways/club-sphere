@@ -20,6 +20,7 @@ import NotFoundPage from "../pages/forbidden/NotFoundPage";
 import Clubs from "../pages/RootPages/Clubs/Clubs";
 import ClubDetails from "../pages/RootPages/Clubs/ClubDetails";
 import Events from "../pages/RootPages/Event/Events";
+import EventDetails from "../pages/RootPages/Event/EventDetails";
 
 const router = createBrowserRouter([
     {
@@ -51,8 +52,8 @@ const router = createBrowserRouter([
                 Component: Events
             },
             {
-                path: '/clubs/:id',
-                Component: ClubDetails
+                path: '/events/:id',
+                Component: EventDetails
             }
         ]
     },
