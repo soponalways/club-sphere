@@ -1,9 +1,10 @@
 import React from 'react';
+import AdminOverview from './AdminOverview';
 
 const AdminHome = () => {
     return (
         <div>
-            HEllo from admin home page : 
+            <AdminOverview />
         </div>
     );
 };
