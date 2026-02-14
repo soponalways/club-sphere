@@ -9,6 +9,7 @@ import ClubManagerHome from "../pages/Dashboard/clubManager/ClubManagerHome";
 import MemberHome from "../pages/Dashboard/Member/MemberHome";
 import ClubManagerLayout from "../layouts/clubManagerLayout/ClubManagerLayout";
 import MyClubs from "../pages/Dashboard/clubManager/MyClubs";
+import MyClubsMember from "../pages/Dashboard/Member/MyClubs";
 import CreateClub from "../pages/Dashboard/clubManager/CreateClub";
 import EditClub from "../pages/Dashboard/clubManager/EditClub";
 import EventManagement from "../pages/Dashboard/clubManager/EventManagement";
@@ -25,8 +26,10 @@ import AdminLayout from "../layouts/adminLayout/AdminLayout";
 import AdminRoute from "../routes/AdminRoute";
 import ManageUsers from "../pages/Dashboard/Admin/ManageUsers";
 import ClubManagement from "../pages/Dashboard/Admin/ClubManagement";
-import ClubJoin from "../pages/othersPage/clubs/ClubJoin";
+// import ClubJoin from "../pages/othersPage/clubs/ClubJoin";
 import JoinClub from "../pages/othersPage/clubs/JoinClub";
+import MemberRoute from "../routes/MemberRoute";
+import MemberLayout from "../layouts/memberLayout/MemberLayout";
 
 const router = createBrowserRouter([
     {
@@ -137,7 +140,19 @@ const router = createBrowserRouter([
             },
             {
                 path: "member",
-                Component: MemberHome
+                element: <MemberRoute>
+                    <MemberLayout />
+                </MemberRoute>,
+                children: [
+                    {
+                        index: true,
+                        Component: MemberHome
+                    },
+                    {
+                        path: "my-clubs",
+                        Component: MyClubsMember
+                    }
+                ]
             }
         ]
     },
