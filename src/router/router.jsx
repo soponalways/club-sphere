@@ -25,6 +25,8 @@ import AdminLayout from "../layouts/adminLayout/AdminLayout";
 import AdminRoute from "../routes/AdminRoute";
 import ManageUsers from "../pages/Dashboard/Admin/ManageUsers";
 import ClubManagement from "../pages/Dashboard/Admin/ClubManagement";
+import ClubJoin from "../pages/othersPage/clubs/ClubJoin";
+import JoinClub from "../pages/othersPage/clubs/JoinClub";
 
 const router = createBrowserRouter([
     {
@@ -58,6 +60,12 @@ const router = createBrowserRouter([
             {
                 path: '/events/:id',
                 Component: EventDetails
+            },
+            {
+                path: 'clubs/join/:clubId',
+                element: <PrivateRoute>
+                    <JoinClub />
+                </PrivateRoute>
             }
         ]
     },
