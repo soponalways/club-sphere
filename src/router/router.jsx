@@ -30,6 +30,7 @@ import ClubManagement from "../pages/Dashboard/Admin/ClubManagement";
 import JoinClub from "../pages/othersPage/clubs/JoinClub";
 import MemberRoute from "../routes/MemberRoute";
 import MemberLayout from "../layouts/memberLayout/MemberLayout";
+import MemberPayments from "../pages/Dashboard/Member/MemberPayments";
 
 const router = createBrowserRouter([
     {
@@ -151,6 +152,10 @@ const router = createBrowserRouter([
                     {
                         path: "my-clubs",
                         Component: MyClubsMember
+                    },
+                    {
+                        path: "payment-history",
+                        Component: MemberPayments
                     }
                 ]
             }
