@@ -24,6 +24,7 @@ import EventDetails from "../pages/RootPages/Event/EventDetails";
 import AdminLayout from "../layouts/adminLayout/AdminLayout";
 import AdminRoute from "../routes/AdminRoute";
 import ManageUsers from "../pages/Dashboard/Admin/ManageUsers";
+import ClubManagement from "../pages/Dashboard/Admin/ClubManagement";
 
 const router = createBrowserRouter([
     {
@@ -87,6 +88,10 @@ const router = createBrowserRouter([
                     {
                         path: "manage-users",
                         Component: ManageUsers
+                    },
+                    {
+                        path: "manage-clubs",
+                        Component: ClubManagement
                     }
                 ]
             },
