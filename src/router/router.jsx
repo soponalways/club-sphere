@@ -21,6 +21,9 @@ import Clubs from "../pages/RootPages/Clubs/Clubs";
 import ClubDetails from "../pages/RootPages/Clubs/ClubDetails";
 import Events from "../pages/RootPages/Event/Events";
 import EventDetails from "../pages/RootPages/Event/EventDetails";
+import AdminLayout from "../layouts/adminLayout/AdminLayout";
+import AdminRoute from "../routes/AdminRoute";
+import ManageUsers from "../pages/Dashboard/Admin/ManageUsers";
 
 const router = createBrowserRouter([
     {
@@ -73,7 +76,19 @@ const router = createBrowserRouter([
         children: [
             {
                 path: "admin",
-                Component: AdminHome,
+                element: <AdminRoute>
+                    <AdminLayout ></AdminLayout>
+                </AdminRoute>,
+                children: [
+                    {
+                        index: true,
+                        Component: AdminHome,
+                    },
+                    {
+                        path: "manage-users",
+                        Component: ManageUsers
+                    }
+                ]
             },
             {
                 path: "manager",
